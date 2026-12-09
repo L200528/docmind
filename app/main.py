@@ -1,17 +1,25 @@
+
 from fastapi import FastAPI
 from app.core.config import settings
+from app.core.logging import logger
+from app.core.middleware import log_requests_middleware
 
 app = FastAPI(title="DocMind")
+
+# 挂载中间件（行车记录仪启动）
+app.middleware("http")(log_requests_middleware)
+
+@app.on_event("startup")
+async def startup_event():
+    logger.info("DocMind 网站正在启动...")
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
 
-# 新增这个接口，用来验证配置读取成功
 @app.get("/config")
 def get_config():
     return {
         "message": "配置读取成功！",
         "current_model": settings.LLM_MODEL,
-        "database": settings.DATABASE_URL
     }
