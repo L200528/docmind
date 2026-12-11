@@ -3,8 +3,11 @@ from fastapi import FastAPI
 from app.core.config import settings
 from app.core.logging import logger
 from app.core.middleware import log_requests_middleware
+from app.api.routes.health import router as health_router
 
 app = FastAPI(title="DocMind")
+
+app.include_router(health_router)
 
 # 挂载中间件（行车记录仪启动）
 app.middleware("http")(log_requests_middleware)
@@ -12,10 +15,6 @@ app.middleware("http")(log_requests_middleware)
 @app.on_event("startup")
 async def startup_event():
     logger.info("DocMind 网站正在启动...")
-
-@app.get("/health")
-def health():
-    return {"status": "ok"}
 
 @app.get("/config")
 def get_config():
