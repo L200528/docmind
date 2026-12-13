@@ -2,7 +2,7 @@ import time
 
 from fastapi import Request
 
-from app.core.logging import logger
+from app.core.log_config import logger
 
 
 async def log_requests_middleware(request: Request, call_next):

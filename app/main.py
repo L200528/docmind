@@ -1,11 +1,14 @@
 from fastapi import FastAPI
+from app.models.document import Document
+from app.core.database import Base, engine
 from app.api.routes.documents import router as documents_router
 from app.api.routes.health import router as health_router
 from app.core.config import settings
-from app.core.logging import logger
+from app.core.log_config import logger
 from app.core.middleware import log_requests_middleware
 
 app = FastAPI(title="DocMind")
+Base.metadata.create_all(bind=engine)
 app.include_router(documents_router, prefix="/documents", tags=["Documents"])
 app.include_router(health_router, prefix="/health", tags=["Health"])
 
