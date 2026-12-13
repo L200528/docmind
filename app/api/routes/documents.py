@@ -8,8 +8,8 @@ from app.schemas.documents import DocumentCreate
 router = APIRouter()
 
 @router.get("/")
-def get_documents():
-    return []
+def get_documents(db: Session = Depends(get_db)):
+    return db.query(Document).all()
 
 @router.post("/")
 def create_document(document:DocumentCreate, db: Session = Depends(get_db)):
